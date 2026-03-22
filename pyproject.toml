@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridplan-train"
+version = "0.1.0"
+description = "LoRA fine-tuning pipeline for grid-based floor plan generation"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "gridplan-eval",
+    "torch>=2.1",
+    "transformers>=5.0",
+    "peft>=0.15",
+    "trl>=0.25",
+    "datasets>=4.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+tracking = [
+    "wandb",
+    "tensorboard",
+]
+dev = [
+    "pytest>=7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

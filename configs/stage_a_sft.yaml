@@ -1,0 +1,42 @@
+experiment:
+  name: stage_a_format_learning
+  description: "Stage A: teach output format with generic SPC_N codes"
+  seed: 42
+
+data:
+  count: 500
+  output: data/stage_a.jsonl
+  format: chat
+
+  stage:
+    use_generic_codes: true
+    include_doors: false
+    include_windows: false
+    include_connectivity: false
+    partition_method: bsp
+
+  grid:
+    rows: [6, 15]
+    cols: [6, 15]
+    num_spaces: [3, 10]
+
+sft:
+  model: Qwen/Qwen3.5-4B
+  output: checkpoints/stage_a
+  max_length: 4096
+
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+  training:
+    epochs: 3
+    batch_size: 1
+    grad_accum: 8
+    lr: 2.0e-4
+    warmup_ratio: 0.05
+    logging_steps: 10
+    save_steps: 50
+    report_to: wandb

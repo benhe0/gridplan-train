@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+*.safetensors
+checkpoints/
+data/*.jsonl
+wandb/
+runs/
+.DS_Store

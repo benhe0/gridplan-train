@@ -1,0 +1,57 @@
+experiment:
+  name: stage_b_rlvr
+  description: "RLVR on Stage B: improve consistency via constraint rewards"
+  seed: 42
+
+data:
+  count: 200
+  output: data/stage_b.jsonl
+  format: chat
+
+  stage:
+    use_generic_codes: false
+    include_doors: true
+    include_windows: true
+    include_connectivity: true
+    partition_method: corridor
+
+  grid:
+    rows: [8, 12]
+    cols: [8, 12]
+    num_rooms: [3, 8]
+
+  windows:
+    min_count: 3
+    max_count: 15
+
+rlvr:
+  model: Qwen/Qwen3.5-4B
+  adapter: checkpoints/stage_b  # start from SFT checkpoint
+  output: checkpoints/rlvr_stage_b
+
+  lora:
+    r: 16
+    alpha: 32
+    target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+  grpo:
+    num_prompts: 200
+    num_generations: 4
+    max_completion_length: 2048
+    temperature: 0.7
+
+  training:
+    epochs: 1
+    batch_size: 1
+    grad_accum: 4
+    lr: 5.0e-5
+    logging_steps: 1
+    save_steps: 25
+    report_to: wandb
+
+  reward_weights:
+    combined: 1.0
+    coverage: 0.0
+    overlap: 0.0
+    presence: 0.0
+    contiguity: 0.0

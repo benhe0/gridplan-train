@@ -1,0 +1,50 @@
+experiment:
+  name: stage_b_types_doors_windows
+  description: "Stage B: real space types + doors + windows"
+  seed: 42
+
+data:
+  count: 500
+  output: data/stage_b.jsonl
+  format: chat
+
+  stage:
+    use_generic_codes: false
+    include_doors: true
+    include_windows: true
+    include_connectivity: true
+    partition_method: corridor
+
+  grid:
+    rows: [8, 15]
+    cols: [8, 15]
+    num_rooms: [3, 9]
+
+  corridor:
+    width: 2
+
+  windows:
+    min_count: 3
+    max_count: 15
+
+sft:
+  model: Qwen/Qwen3.5-4B
+  adapter: checkpoints/stage_a  # merge Stage A adapter
+  output: checkpoints/stage_b
+  max_length: 4096
+
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+  training:
+    epochs: 3
+    batch_size: 1
+    grad_accum: 8
+    lr: 2.0e-4
+    warmup_ratio: 0.05
+    logging_steps: 10
+    save_steps: 50
+    report_to: wandb
